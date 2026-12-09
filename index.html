@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d9488" />
+  <meta name="description" content="SSC with Kucchu Pucchu — daily targets, mock tests, PDFs and video classes for SSC aspirants." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>SSC with Kucchu Pucchu</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230b0f14'/%3E%3Ccircle cx='256' cy='256' r='180' fill='%230d9488'/%3E%3Ctext x='256' y='288' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='140' fill='%23fff'%3EK%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230b0f14'/%3E%3Ccircle cx='256' cy='256' r='180' fill='%230d9488'/%3E%3Ctext x='256' y='288' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='140' fill='%23fff'%3EK%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">K</div>
+        <div class="brand-text">
+          <div class="brand-title">SSC with Kucchu Pucchu</div>
+          <div class="brand-sub">Exam prep · Live classes & tests</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="adminBadge" class="admin-badge hidden">Admin Mode</span>
+        <span id="syncPill" class="sync-pill" title="Connection status">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="syncLabel">Connecting</span>
+        </span>
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle theme" title="Theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v1M12 20v1M4.2 4.2l.7.7M19.1 19.1l.7.7M3 12h1M20 12h1M4.2 19.8l.7-.7M19.1 4.9l.7-.7M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="adminLockBtn" aria-label="Admin login" title="Admin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.4 9.4-8 10-4.6-.6-8-5-8-10V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section id="view-home" class="view active" data-view="home">
+        <div id="configBanner" class="config-banner hidden">
+          <strong>Firebase config needed.</strong>
+          Open <code>app.js</code>, replace <code>FIREBASE_CONFIG</code> with your project keys, then refresh.
+        </div>
+        <div class="home-intro">
+          <h1 class="section-title">Welcome</h1>
+          <p>Daily targets, mock tests, PDFs and video classes — updated live by Kucchu Pucchu.</p>
+        </div>
+
+        <article class="card hero-target">
+          <h2>Today's Target</h2>
+          <div id="homeTargetTitle" class="target-title">Loading…</div>
+          <div class="hero-meta">
+            <span id="homeTargetDate">—</span>
+            <span id="homeTargetPct" class="pct-badge">0%</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>Progress</span>
+              <span id="homeTargetProgressText">0 / 0 completed</span>
+            </div>
+            <div class="progress-bar" aria-hidden="true">
+              <div id="homeTargetProgressFill" class="progress-fill"></div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="goTargetBtn">Open Daily Target</button>
+        </article>
+
+        <div class="quick-grid">
+          <button type="button" class="quick-card" data-nav="mock">
+            <strong>Mock Tests</strong>
+            <span id="homeMockCount">0 tests</span>
+          </button>
+          <button type="button" class="quick-card" data-nav="pdfs">
+            <strong>PDF Notes</strong>
+            <span id="homePdfCount">0 files</span>
+          </button>
+          <button type="button" class="quick-card" data-nav="videos">
+            <strong>Videos</strong>
+            <span id="homeVideoCount">0 classes</span>
+          </button>
+          <button type="button" class="quick-card" id="homeAdminQuick" data-nav="admin">
+            <strong>Admin Studio</strong>
+            <span>Publish content</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="view-target" class="view" data-view="target">
+        <h2 class="section-title">Daily Target</h2>
+        <p class="section-sub">Check off tasks as you finish. Progress stays on this device.</p>
+        <div class="filters">
+          <label class="field">
+            <span class="field-hint">Select target date</span>
+            <select id="targetDateSelect" aria-label="Target date"></select>
+          </label>
+        </div>
+        <article class="card">
+          <div class="hero-meta" style="justify-content: space-between;">
+            <div>
+              <div id="targetViewTitle" class="target-title" style="font-size:18px;margin:0;">No target yet</div>
+              <div id="targetViewDate" class="section-sub" style="margin:4px 0 0;">—</div>
+            </div>
+            <span id="targetViewPct" class="pct-badge">0%</span>
+          </div>
+          <div id="targetViewNote" class="target-note hidden"></div>
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>Your checklist</span>
+              <span id="targetViewProgressText">0 / 0 completed</span>
+            </div>
+            <div class="progress-bar">
+              <div id="targetViewProgressFill" class="progress-fill"></div>
+            </div>
+          </div>
+          <div id="targetTaskList" class="task-list"></div>
+          <div class="btn-row" style="margin-top:12px;">
+            <button type="button" class="btn btn-ghost btn-sm" id="resetTargetChecksBtn">Reset Today's Checks</button>
+          </div>
+        </article>
+      </section>
+
+      <section id="view-mock" class="view" data-view="mock">
+        <h2 class="section-title">Mock Tests</h2>
+        <p class="section-sub">HTML mock tests published by admin. Timer stays on while you attempt.</p>
+        <div class="filters">
+          <input type="search" class="search-input" id="mockSearch" placeholder="Search mock tests…" autocomplete="off" />
+          <div class="pill-row" id="mockSubjectPills"></div>
+        </div>
+        <div id="mockList" class="list"></div>
+      </section>
+
+      <section id="view-pdfs" class="view" data-view="pdfs">
+        <h2 class="section-title">PDF Notes</h2>
+        <p class="section-sub">Read inside the app or open in your PDF viewer.</p>
+        <div class="filters">
+          <input type="search" class="search-input" id="pdfSearch" placeholder="Search PDFs…" autocomplete="off" />
+          <div class="pill-row" id="pdfSubjectPills"></div>
+        </div>
+        <div id="pdfList" class="list"></div>
+      </section>
+
+      <section id="view-videos" class="view" data-view="videos">
+        <h2 class="section-title">Video Classes</h2>
+        <p class="section-sub">YouTube, Drive or direct video links — play in-app.</p>
+        <div class="filters">
+          <input type="search" class="search-input" id="videoSearch" placeholder="Search videos…" autocomplete="off" />
+          <div class="pill-row" id="videoSubjectPills"></div>
+        </div>
+        <div id="videoList" class="list"></div>
+      </section>
+
+      <section id="view-admin" class="view" data-view="admin">
+        <h2 class="section-title">Admin Studio</h2>
+        <p class="section-sub">Publish targets, videos, PDFs and mock tests. Changes go live instantly.</p>
+
+        <div id="adminGate" class="card">
+          <p style="margin-bottom:12px;color:var(--muted);font-size:14px;">Sign in with your Firebase admin email to unlock publishing tools.</p>
+          <button type="button" class="btn btn-primary btn-block" id="adminOpenLoginBtn">Admin Login</button>
+        </div>
+
+        <div id="adminStudio" class="admin-studio hidden">
+          <div class="btn-row" style="justify-content:space-between;align-items:center;">
+            <span class="admin-badge">Signed in as admin</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="adminSignOutBtn">Sign Out</button>
+          </div>
+
+          <div class="admin-tabs" role="tablist">
+            <button type="button" class="admin-tab active" data-admin-tab="target">Daily Target</button>
+            <button type="button" class="admin-tab" data-admin-tab="video">Videos</button>
+            <button type="button" class="admin-tab" data-admin-tab="pdf">PDFs</button>
+            <button type="button" class="admin-tab" data-admin-tab="mock">Mock HTML</button>
+            <button type="button" class="admin-tab" data-admin-tab="manage">Manage</button>
+          </div>
+
+          <div class="admin-panel active card" data-admin-panel="target">
+            <h3 style="margin-bottom:12px;font-size:15px;">Publish Daily Target</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="admTargetDate">Date</label>
+                <input type="date" id="admTargetDate" />
+              </div>
+              <div class="field">
+                <label for="admTargetTitle">Target title</label>
+                <input type="text" id="admTargetTitle" placeholder="e.g. Full Quant + Reasoning day" />
+              </div>
+              <div class="field">
+                <label for="admTargetNote">Motivational note</label>
+                <textarea id="admTargetNote" placeholder="Short note for students…"></textarea>
+              </div>
+              <div>
+                <div class="field-hint" style="margin-bottom:8px;">Tasks (subject + details)</div>
+                <div id="taskBuilder"></div>
+                <button type="button" class="btn btn-ghost btn-sm" id="addTaskRowBtn">+ Add task</button>
+              </div>
+              <button type="button" class="btn btn-primary btn-block" id="publishTargetBtn">Publish Target Now</button>
+            </div>
+          </div>
+
+          <div class="admin-panel card" data-admin-panel="video">
+            <h3 style="margin-bottom:12px;font-size:15px;">Publish Video</h3>
+            <div class="form-grid two">
+              <div class="field">
+                <label for="admVideoTitle">Title</label>
+                <input type="text" id="admVideoTitle" placeholder="Class title" />
+              </div>
+              <div class="field">
+                <label for="admVideoSubject">Subject</label>
+                <select id="admVideoSubject">
+                  <option>Quant</option>
+                  <option>Reasoning</option>
+                  <option>GS</option>
+                  <option>English</option>
+                  <option>Current Affairs</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="admVideoExam">Exam tag</label>
+                <select id="admVideoExam">
+                  <option>SSC CGL</option>
+                  <option>SSC CHSL</option>
+                  <option>SSC CPO</option>
+                  <option>SSC MTS</option>
+                  <option>SSC GD</option>
+                  <option>All SSC</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="admVideoUrl">Video URL</label>
+                <input type="url" id="admVideoUrl" placeholder="YouTube / Drive / .mp4 link" />
+              </div>
+              <div class="field" style="grid-column:1/-1;">
+                <label for="admVideoDesc">Notes (optional)</label>
+                <textarea id="admVideoDesc" placeholder="What this class covers…"></textarea>
+              </div>
+            </div>
+            <div id="videoPreviewBox" class="field-hint" style="margin:10px 0;"></div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-ghost" id="previewVideoBtn">Check Link</button>
+              <button type="button" class="btn btn-primary" id="publishVideoBtn">Publish Video</button>
+            </div>
+          </div>
+
+          <div class="admin-panel card" data-admin-panel="pdf">
+            <h3 style="margin-bottom:12px;font-size:15px;">Publish PDF</h3>
+            <div class="form-grid two">
+              <div class="field">
+                <label for="admPdfTitle">Title</label>
+                <input type="text" id="admPdfTitle" placeholder="Notes title" />
+              </div>
+              <div class="field">
+                <label for="admPdfSubject">Subject</label>
+                <select id="admPdfSubject">
+                  <option>Quant</option>
+                  <option>Reasoning</option>
+                  <option>GS</option>
+                  <option>English</option>
+                  <option>Current Affairs</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="admPdfExam">Exam tag</label>
+                <select id="admPdfExam">
+                  <option>SSC CGL</option>
+                  <option>SSC CHSL</option>
+                  <option>SSC CPO</option>
+                  <option>SSC MTS</option>
+                  <option>SSC GD</option>
+                  <option>All SSC</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="admPdfUrl">Direct PDF URL (optional)</label>
+                <input type="url" id="admPdfUrl" placeholder="https://…/file.pdf" />
+              </div>
+              <div class="field" style="grid-column:1/-1;">
+                <label for="admPdfFile">Or pick PDF file</label>
+                <input type="file" id="admPdfFile" accept="application/pdf,.pdf" />
+                <span id="pdfSizeHint" class="field-hint"></span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-block" id="publishPdfBtn" style="margin-top:12px;">Publish PDF</button>
+          </div>
+
+          <div class="admin-panel card" data-admin-panel="mock">
+            <h3 style="margin-bottom:12px;font-size:15px;">Publish HTML Mock Test</h3>
+            <div class="form-grid two">
+              <div class="field">
+                <label for="admMockTitle">Title</label>
+                <input type="text" id="admMockTitle" placeholder="Mock test name" />
+              </div>
+              <div class="field">
+                <label for="admMockSubject">Subject</label>
+                <select id="admMockSubject">
+                  <option>Quant</option>
+                  <option>Reasoning</option>
+                  <option>GS</option>
+                  <option>English</option>
+                  <option>Full Length</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="admMockExam">Exam tag</label>
+                <select id="admMockExam">
+                  <option>SSC CGL</option>
+                  <option>SSC CHSL</option>
+                  <option>SSC CPO</option>
+                  <option>SSC MTS</option>
+                  <option>SSC GD</option>
+                  <option>All SSC</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="admMockFile">HTML file from phone</label>
+                <input type="file" id="admMockFile" accept=".html,text/html" />
+              </div>
+              <div class="field" style="grid-column:1/-1;">
+                <label for="admMockHtml">Or paste raw HTML</label>
+                <textarea id="admMockHtml" style="min-height:160px;font-family:ui-monospace,monospace;font-size:12px;" placeholder="&lt;!DOCTYPE html&gt;…"></textarea>
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top:12px;">
+              <button type="button" class="btn btn-ghost" id="previewMockBtn">Preview Test</button>
+              <button type="button" class="btn btn-primary" id="publishMockBtn">Publish Mock Test</button>
+            </div>
+          </div>
+
+          <div class="admin-panel card" data-admin-panel="manage">
+            <h3 style="margin-bottom:12px;font-size:15px;">Manage Published Items</h3>
+            <div class="pill-row" style="margin-bottom:12px;">
+              <button type="button" class="pill active" data-manage="targets">Targets</button>
+              <button type="button" class="pill" data-manage="videos">Videos</button>
+              <button type="button" class="pill" data-manage="pdfs">PDFs</button>
+              <button type="button" class="pill" data-manage="mocks">Mock Tests</button>
+            </div>
+            <div id="manageList"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main">
+      <button type="button" class="nav-btn active" data-nav="home" aria-label="Home">
+        <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+        Home
+      </button>
+      <button type="button" class="nav-btn" data-nav="target" aria-label="Target">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+        Target
+      </button>
+      <button type="button" class="nav-btn" data-nav="mock" aria-label="Mock Test">
+        <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+        Mock Test
+      </button>
+      <button type="button" class="nav-btn" data-nav="pdfs" aria-label="PDFs">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg>
+        PDFs
+      </button>
+      <button type="button" class="nav-btn" data-nav="videos" aria-label="Videos">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 10l4-2v8l-4-2z"/></svg>
+        Videos
+      </button>
+    </nav>
+  </div>
+
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+  <div id="loginModal" class="modal-backdrop center hidden" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="loginTitle">Admin Login</h2>
+        <button type="button" class="icon-btn" data-close-modal="loginModal" aria-label="Close">
+          <svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" autocomplete="username" placeholder="admin@example.com" />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" autocomplete="current-password" placeholder="••••••••" />
+        </div>
+  
